@@ -23,6 +23,11 @@ public class UpdateEventAdminRequest {
     private static final int MAX_DESCRIPTION_LENGTH = 7000;
     private static final int MIN_TITLE_LENGTH = 3;
     private static final int MAX_TITLE_LENGTH = 120;
+    private static final int MAX_ADMIN_COMMENT_LENGTH = 2000;
+
+    @Size(max = MAX_ADMIN_COMMENT_LENGTH,
+            message = "Комментарий администратора не должен превышать 2000 символов")
+    private String commentOnEvent;
 
     @Size(min = MIN_ANNOTATION_LENGTH, max = MAX_ANNOTATION_LENGTH,
             message = "Длина аннотации должна быть от 20 до 2000 символов")
