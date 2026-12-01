@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ru.practicum.dto.event.EventFullDto;
 import ru.practicum.dto.event.UpdateEventAdminRequest;
+import ru.practicum.dto.event.EventForAdminDto;
 import ru.practicum.model.EventState;
 import ru.practicum.service.event.EventService;
 
@@ -38,8 +39,8 @@ public class AdminEventController {
     }
 
     @PatchMapping(path = "/{eventId}")
-    public EventFullDto updateEvent(@RequestBody @Valid UpdateEventAdminRequest dto,
-                                    @PathVariable Long eventId) {
+    public EventForAdminDto updateEvent(@RequestBody @Valid UpdateEventAdminRequest dto,
+                                        @PathVariable Long eventId) {
         return eventService.updateEventByAdmin(dto, eventId);
     }
 }
